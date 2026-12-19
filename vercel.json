@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build:static",
+  "outputDirectory": "dist/public",
+  "rewrites": [
+    {
+      "source": "/api/checkout/:path*",
+      "destination": "/api?route=checkout/:path*"
+    },
+    {
+      "source": "/api/merchant/:path*",
+      "destination": "/api?route=merchant/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
